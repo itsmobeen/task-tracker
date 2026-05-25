@@ -1,0 +1,25 @@
+[
+  {
+    "id": 1,
+    "title": "Get Claude Certified",
+    "done": false
+  },
+  {
+    "id": 2,
+    "title": "Buy groceries",
+    "priority": "high",
+    "done": false
+  },
+  {
+    "id": 3,
+    "title": "Read a book",
+    "priority": "low",
+    "done": false
+  },
+  {
+    "id": 4,
+    "title": "Reply to email",
+    "priority": "medium",
+    "done": false
+  }
+]
