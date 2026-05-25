@@ -10,6 +10,7 @@ Usage examples:
     python3 task_tracker.py list
     python3 task_tracker.py done 1
     python3 task_tracker.py delete 2
+    python3 task_tracker.py stats
 """
 
 import json
@@ -107,6 +108,23 @@ def delete_task(task_id):
     print(f"Deleted task #{task_id}.")
 
 
+def show_stats():
+    """Print a summary of total, completed, pending tasks, and completion percentage."""
+    tasks = load_tasks()
+
+    total = len(tasks)
+    completed = sum(1 for t in tasks if t["done"])
+    pending = total - completed
+    percentage = (completed / total * 100) if total > 0 else 0
+
+    print("Task Statistics")
+    print("-" * 25)
+    print(f"  Total tasks:      {total}")
+    print(f"  Completed:        {completed}")
+    print(f"  Pending:          {pending}")
+    print(f"  Completion:       {percentage:.1f}%")
+
+
 def print_usage():
     """Print help text showing available commands."""
     print("Usage:")
@@ -114,6 +132,7 @@ def print_usage():
     print("  python3 task_tracker.py list")
     print("  python3 task_tracker.py done <id>")
     print("  python3 task_tracker.py delete <id>")
+    print("  python3 task_tracker.py stats")
     print()
     print("Examples:")
     print("  python3 task_tracker.py add \"Buy groceries\" --priority high")
@@ -162,6 +181,9 @@ def main():
             print("Please provide a valid task ID. Example: python task_tracker.py delete 1")
         else:
             delete_task(int(args[1]))
+
+    elif command == "stats":
+        show_stats()
 
     else:
         print(f"Unknown command: '{command}'")

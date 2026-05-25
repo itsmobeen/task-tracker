@@ -2,13 +2,13 @@
   {
     "id": 1,
     "title": "Get Claude Certified",
-    "done": false
+    "done": true
   },
   {
     "id": 2,
     "title": "Buy groceries",
     "priority": "high",
-    "done": false
+    "done": true
   },
   {
     "id": 3,
