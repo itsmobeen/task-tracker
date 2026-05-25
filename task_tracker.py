@@ -23,6 +23,11 @@ TASKS_FILE = Path("tasks.json")
 # Valid priority levels (ordered low → high for sorting)
 PRIORITIES = ["low", "medium", "high"]
 
+# ANSI color codes for terminal output
+GREEN  = "\033[32m"
+YELLOW = "\033[33m"
+RESET  = "\033[0m"
+
 
 def load_tasks():
     """Read tasks from tasks.json. Returns an empty list if the file doesn't exist."""
@@ -70,10 +75,13 @@ def list_tasks():
     print(f"{'ID':<5} {'Status':<10} {'Priority':<10} Title")
     print("-" * 45)
     for task in tasks:
-        status = "done" if task["done"] else "pending"
         # Older tasks without a priority field default to "medium" for compatibility
         priority = task.get("priority", "medium")
-        print(f"#{task['id']:<4} {status:<10} {priority:<10} {task['title']}")
+        if task["done"]:
+            color, status = GREEN, "done"
+        else:
+            color, status = YELLOW, "pending"
+        print(f"{color}#{task['id']:<4} {status:<10} {priority:<10} {task['title']}{RESET}")
 
 
 def done_task(task_id):
