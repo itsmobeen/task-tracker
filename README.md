@@ -62,6 +62,17 @@ python3 -m task_tracker delete 2
 # Deleted task #2.
 ```
 
+### Search tasks
+
+```bash
+python3 -m task_tracker search groceries
+# ID    Status     Priority   Title
+# ---------------------------------------------
+# #1    pending    medium     Buy groceries
+```
+
+Search is case-insensitive and matches any part of the title.
+
 ### View statistics
 
 ```bash
@@ -81,7 +92,7 @@ task_tracker/
   __init__.py       # makes task_tracker a package
   models.py         # task data structure, constants, helpers
   storage.py        # load/save tasks to tasks.json
-  cli.py            # commands (add, list, done, delete, stats)
+  cli.py            # commands (add, list, done, delete, stats, search)
   __main__.py       # entry point for python3 -m task_tracker
 
 tests/

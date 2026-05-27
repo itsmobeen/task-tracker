@@ -1,6 +1,6 @@
 import pytest
 from unittest.mock import patch
-from task_tracker.cli import add_task, list_tasks, done_task, delete_task, show_stats
+from task_tracker.cli import add_task, list_tasks, done_task, delete_task, show_stats, search_tasks
 
 
 @pytest.fixture(autouse=True)
@@ -108,6 +108,48 @@ def test_show_stats_empty(capsys):
     out = capsys.readouterr().out
     assert "0" in out
     assert "0.0%" in out
+
+
+# --- search_tasks ---
+
+def test_search_finds_matching_task(capsys):
+    add_task("Buy groceries")
+    capsys.readouterr()
+    search_tasks("groceries")
+    out = capsys.readouterr().out
+    assert "Buy groceries" in out
+
+
+def test_search_is_case_insensitive(capsys):
+    add_task("Buy Groceries")
+    capsys.readouterr()
+    search_tasks("GROCERIES")
+    out = capsys.readouterr().out
+    assert "Buy Groceries" in out
+
+
+def test_search_returns_only_matches(capsys):
+    add_task("Buy groceries")
+    add_task("Finish homework")
+    capsys.readouterr()
+    search_tasks("groceries")
+    out = capsys.readouterr().out
+    assert "Buy groceries" in out
+    assert "Finish homework" not in out
+
+
+def test_search_no_match(capsys):
+    add_task("Buy groceries")
+    capsys.readouterr()
+    search_tasks("dentist")
+    out = capsys.readouterr().out
+    assert "No tasks found" in out
+
+
+def test_search_empty_task_list(capsys):
+    search_tasks("anything")
+    out = capsys.readouterr().out
+    assert "No tasks found" in out
 
 
 def test_show_stats_counts_correctly(capsys):

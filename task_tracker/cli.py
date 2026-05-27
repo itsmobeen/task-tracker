@@ -65,6 +65,26 @@ def delete_task(task_id):
     print(f"Deleted task #{task_id}.")
 
 
+def search_tasks(query):
+    """Print all tasks whose title contains query (case-insensitive)."""
+    tasks = load_tasks()
+    query_lower = query.lower()
+    matches = [t for t in tasks if query_lower in t["title"].lower()]
+
+    if not matches:
+        print(f'No tasks found matching "{query}".')
+        return
+
+    print(f"{'ID':<5} {'Status':<10} {'Priority':<10} Title")
+    print("-" * 45)
+    for task in matches:
+        if task["done"]:
+            color, status = GREEN, "done"
+        else:
+            color, status = YELLOW, "pending"
+        print(f"{color}#{task['id']:<4} {status:<10} {task['priority']:<10} {task['title']}{RESET}")
+
+
 def show_stats():
     """Print a summary of total, completed, and pending tasks."""
     tasks = load_tasks()
@@ -90,6 +110,7 @@ def print_usage():
     print("  python3 -m task_tracker done <id>")
     print("  python3 -m task_tracker delete <id>")
     print("  python3 -m task_tracker stats")
+    print("  python3 -m task_tracker search <query>")
     print()
     print("Examples:")
     print('  python3 -m task_tracker add "Buy groceries" --priority high')
@@ -140,6 +161,12 @@ def main(args=None):
 
     elif command == "stats":
         show_stats()
+
+    elif command == "search":
+        if len(args) < 2:
+            print("Please provide a search query. Example: python3 -m task_tracker search groceries")
+        else:
+            search_tasks(" ".join(args[1:]))
 
     else:
         print(f"Unknown command: '{command}'")
